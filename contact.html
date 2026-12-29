@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Colour Life</title>
+  <meta name="description" content="Contact Colour Life with questions about our shirts or your order. Send your inquiry directly to us on WhatsApp.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="android-chrome-192x192.png" alt="">
+      <span>Colour Life</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-heading" aria-labelledby="page-title">
+      <h1 id="page-title">Contact Colour Life</h1>
+      <p>Send us a question about a shirt, sizing, or an order. Your message will open in WhatsApp for you to review and send.</p>
+    </section>
+
+    <section class="contact-section" aria-labelledby="form-title">
+      <form id="contact-form">
+        <h2 id="form-title">Send an inquiry</h2>
+        <label for="customer-name">Your name</label>
+        <input id="customer-name" name="name" type="text" autocomplete="name" required>
+
+        <label for="customer-phone">Your phone number</label>
+        <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required>
+
+        <label for="customer-message">Your question</label>
+        <textarea id="customer-message" name="message" rows="5" required></textarea>
+
+        <button class="button" type="submit">Continue to WhatsApp</button>
+      </form>
+      <p class="contact-details">You can also call us at <a href="tel:+919898135980">+91 98981 35980</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Colour Life</p>
+    <nav aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const message = [
+        "Hello Colour Life, I have an inquiry.",
+        "Name: " + formData.get("name"),
+        "Phone: " + formData.get("phone"),
+        "Question: " + formData.get("message")
+      ].join("\n");
+      window.location.href = "https://wa.me/919898135980?text=" + encodeURIComponent(message);
+    });
+  </script>
+</body>
+</html>
